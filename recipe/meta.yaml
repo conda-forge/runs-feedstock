@@ -1,13 +1,16 @@
 {% set name = "runs" %}
-{% set version = "1.2.2" %}
+{% set version = "1.3.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/runs-{{ version }}.tar.gz
-  sha256: 9dc1815e2895cfb3a48317b173b9f1eac9ba5549b36a847b5cc60c3bf82ecef1
+  - url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/runs-{{ version }}.tar.gz
+    sha256: cca304b631dbefec598c7bfbcfb50d6feace6d3a968734b67fd42d3c728f5a05
+  # the PyPI archive has no license file
+  - url: https://raw.githubusercontent.com/rec/runs/v{{ version }}/LICENSE
+    sha256: d87dd34ec0491150eeef744705b6035d33d116cca944b3a99648e1fc0c1f3a2f
 
 build:
   noarch: python
@@ -16,11 +19,11 @@ build:
 
 requirements:
   host:
-    - python >=3.8
-    - poetry-core
+    - python {{ python_min }}
+    - uv-build >=0.9.0,<0.10.0
     - pip
   run:
-    - python >=3.8
+    - python >={{ python_min }}
     - xmod
 
 test:
@@ -30,6 +33,7 @@ test:
     - pip check
   requires:
     - pip
+    - python {{ python_min }}
 
 about:
   home: https://github.com/rec/runs
